@@ -17,7 +17,7 @@ export type OriginInfo = {
  * send an unreachable URL and report an empty result.
  */
 export function resolveOrigin(request: NextRequest): OriginInfo {
-  const configured = process.env.PUBLIC_ORIGIN?.trim();
+  const configured = process.env.NEXT_PUBLIC_SITE_ORIGIN?.trim();
   if (configured) {
     return { origin: configured.replace(/\/$/, ""), publiclyReachable: true, reason: null };
   }
@@ -36,7 +36,7 @@ export function resolveOrigin(request: NextRequest): OriginInfo {
       origin: `${proto}://${host}`,
       publiclyReachable: false,
       reason:
-        "Reverse image search needs a URL the search engine can reach, and this app is running on a private address. Deploy it, or set PUBLIC_ORIGIN to a tunnel URL, to search uploaded files.",
+        "Reverse image search needs a URL the search engine can reach, and this app is running on a private address. Deploy it, or set NEXT_PUBLIC_SITE_ORIGIN to a tunnel URL, to search uploaded files.",
     };
   }
   return { origin: `${proto}://${host}`, publiclyReachable: true, reason: null };

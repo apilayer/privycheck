@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mark } from "./Mark";
+import { BASE_PATH } from "@/app/lib/basePath";
 
 const YEAR = new Date().getFullYear();
 
@@ -55,7 +56,7 @@ export function Footer() {
           >
             <span className="mono text-[10px] tracking-wider uppercase">Powered by</span>
             <Image
-              src="/apilayer-logo.png"
+              src={`${BASE_PATH}/apilayer-logo.png`}
               alt="APILayer"
               width={80}
               height={16}

@@ -6,6 +6,7 @@ import { reverseGeocode } from "@/app/lib/positionstack";
 import { resolveOrigin } from "@/app/lib/origin";
 import { reverseImageSearch } from "@/app/lib/zenserp";
 import type { IImageResult, ITrace } from "@/interfaces/investigation.interface";
+import { BASE_PATH } from "@/app/lib/basePath";
 
 export const dynamic = "force-dynamic";
 
@@ -112,7 +113,7 @@ export async function POST(request: NextRequest) {
   if (!imageUrl && buffer) {
     const origin = resolveOrigin(request);
     if (origin.publiclyReachable) {
-      imageUrl = `${origin.origin}/api/image/blob/${putBlob(buffer, uploadType)}`;
+      imageUrl = `${origin.origin}${BASE_PATH}/api/image/blob/${putBlob(buffer, uploadType)}`;
     } else {
       uploadNotice = origin.reason;
     }

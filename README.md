@@ -65,7 +65,7 @@ carries an expandable list of the calls behind it, with keys masked.
   from `/api/image/blob/<id>` for the length of one search: unguessable id, ten
   minute expiry, `noindex`, never written to disk. This needs the app to be
   reachable from the internet — on `localhost` the panel says so instead of
-  sending an unreachable URL. Set `PUBLIC_ORIGIN` to a tunnel URL to test it
+  sending an unreachable URL. Set `NEXT_PUBLIC_SITE_ORIGIN` to a tunnel URL to test it
   locally.
 - **ipstack's security module is not on every plan.** Without it, proxy, Tor and
   threat fields are unavailable; the datacenter signal falls back to matching the

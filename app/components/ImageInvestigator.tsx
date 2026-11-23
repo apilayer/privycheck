@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { IImageResult } from "@/interfaces/investigation.interface";
 import { ApiBannerCompact } from "./ApiBanner";
 import { EmptyHint, Panel, Row, ScoreMeter, SeverityChip, TraceList } from "./Primitives";
+import { BASE_PATH } from "@/app/lib/basePath";
 
 export function ImageInvestigator() {
   const [url, setUrl] = useState("");
@@ -18,7 +19,7 @@ export function ImageInvestigator() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/image", init);
+      const res = await fetch(`${BASE_PATH}/api/image`, init);
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? `Request failed (${res.status})`);
       setResult(json as IImageResult);

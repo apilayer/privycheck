@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BASE_PATH } from "@/app/lib/basePath";
 
 const SIGNUP = (product: string) =>
   `https://app.apilayer.com/signup/${product}/?utm_source=privycheck_devtools&utm_medium=internal&utm_campaign=featured_section`;
@@ -23,7 +24,7 @@ export function ApiBanner() {
       <div className="relative z-10 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="flex items-center gap-4">
           <Image
-            src="/brand/ipstack-icon.png"
+            src={`${BASE_PATH}/brand/ipstack-icon.png`}
             alt=""
             width={44}
             height={44}
@@ -34,7 +35,7 @@ export function ApiBanner() {
               <span className="mono text-sm font-bold tracking-tight text-fg">zenserp</span>
               <span className="h-3.5 w-px bg-black/15 dark:bg-white/25" />
               <Image
-                src="/brand/ipstack-white.png"
+                src={`${BASE_PATH}/brand/ipstack-white.png`}
                 alt="ipstack"
                 width={92}
                 height={24}
@@ -44,7 +45,7 @@ export function ApiBanner() {
               <span className="mono text-sm font-bold tracking-tight text-fg">positionstack</span>
               <span className="h-3.5 w-px bg-black/15 dark:bg-white/25" />
               <Image
-                src="/apilayer-logo.png"
+                src={`${BASE_PATH}/apilayer-logo.png`}
                 alt="APILayer"
                 width={80}
                 height={16}

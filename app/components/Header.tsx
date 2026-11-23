@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mark } from "./Mark";
 import { ThemeToggle } from "./ThemeToggle";
+import { BASE_PATH } from "@/app/lib/basePath";
 
 export function Header() {
   return (
@@ -20,7 +21,7 @@ export function Header() {
             className="flex items-center transition hover:opacity-80"
           >
             <Image
-              src="/apilayer-logo.png"
+              src={`${BASE_PATH}/apilayer-logo.png`}
               alt="APILayer"
               width={100}
               height={20}
