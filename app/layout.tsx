@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SITE_URL } from "./lib/site";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -8,7 +9,18 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: "PrivyCheck — see what a photo, an IP or an address gives away",
   description:
-    "An OSINT workbench for publicly available information. Read the metadata hiding in a photo, turn its coordinates into a street address, find where the image has been published, check an IP for VPN and fraud signals, and search the news for a name. Powered by Zenserp, ipstack and Positionstack.",
+    "See what a photo, IP or address gives away: read photo metadata, find where an image is published, and check an IP for VPN and fraud signals. Free.",
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "PrivyCheck",
+    title: "PrivyCheck: see what a photo, an IP or an address gives away",
+    description:
+      "Read photo metadata, find where an image is published, and check an IP for VPN and fraud signals.",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
