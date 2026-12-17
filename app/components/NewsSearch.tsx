@@ -5,6 +5,7 @@ import type { INewsResult } from "@/interfaces/investigation.interface";
 import { ApiBannerCompact } from "./ApiBanner";
 import { EmptyHint, Panel, TraceList } from "./Primitives";
 import { BASE_PATH } from "@/app/lib/basePath";
+import { loggedFetch } from "@/app/lib/logger";
 
 export function NewsSearch() {
   const [q, setQ] = useState("");
@@ -18,7 +19,7 @@ export function NewsSearch() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`${BASE_PATH}/api/news?q=${encodeURIComponent(q.trim())}`);
+      const res = await loggedFetch("client:GET /api/news", `${BASE_PATH}/api/news?q=${encodeURIComponent(q.trim())}`);
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? `Request failed (${res.status})`);
       setResult(json as INewsResult);

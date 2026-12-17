@@ -5,6 +5,7 @@ import type { IIpResult } from "@/interfaces/investigation.interface";
 import { ApiBannerCompact } from "./ApiBanner";
 import { EmptyHint, Panel, Row, ScoreMeter, SeverityChip, TraceList } from "./Primitives";
 import { BASE_PATH } from "@/app/lib/basePath";
+import { loggedFetch } from "@/app/lib/logger";
 
 export function IpFraudCheck() {
   const [ip, setIp] = useState("");
@@ -17,7 +18,7 @@ export function IpFraudCheck() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`${BASE_PATH}/api/ip-check?ip=${encodeURIComponent(ip.trim())}`);
+      const res = await loggedFetch("client:GET /api/ip-check", `${BASE_PATH}/api/ip-check?ip=${encodeURIComponent(ip.trim())}`);
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? `Request failed (${res.status})`);
       setResult(json as IIpResult);

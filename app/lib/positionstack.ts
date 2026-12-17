@@ -1,3 +1,5 @@
+import { loggedFetch } from "./logger";
+
 const BASE = "http://api.positionstack.com/v1";
 
 export type PositionstackPlace = {
@@ -41,7 +43,7 @@ async function geocode(path: string, query: string, limit: number): Promise<Geoc
 
   const started = Date.now();
   try {
-    const res = await fetch(url, { cache: "no-store" });
+    const res = await loggedFetch(`upstream:positionstack-${path}`, url, { cache: "no-store" });
     const elapsedMs = Date.now() - started;
     const json = (await res.json()) as {
       data?: PositionstackPlace[];

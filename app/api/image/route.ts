@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { putBlob } from "@/app/lib/blobStore";
+import { loggedFetch, withApiLogging } from "@/app/lib/logger";
 import { readExif } from "@/app/lib/exif";
 import { assessExposure } from "@/app/lib/exposure";
 import { reverseGeocode } from "@/app/lib/positionstack";
@@ -18,7 +19,7 @@ const MAX_BYTES = 12 * 1024 * 1024;
  * coordinates into a street address, and find where else the image has been
  * published — then score how much all of that together gives away.
  */
-export async function POST(request: NextRequest) {
+export const POST = withApiLogging("POST /api/image", async (request: NextRequest) => {
   let buffer: Buffer | null = null;
   let source: IImageResult["source"];
   let imageUrl: string | null = null;
@@ -67,7 +68,7 @@ export async function POST(request: NextRequest) {
     // Fetch it ourselves so EXIF works on a remote image too, but don't fail
     // the whole request if the host blocks us — the reverse search still works.
     try {
-      const res = await fetch(imageUrl, { cache: "no-store" });
+      const res = await loggedFetch("upstream:remote-image", imageUrl, { cache: "no-store" });
       const len = Number(res.headers.get("content-length") ?? 0);
       if (res.ok && len <= MAX_BYTES) {
         buffer = Buffer.from(await res.arrayBuffer());
@@ -154,4 +155,4 @@ export async function POST(request: NextRequest) {
     traces,
   };
   return Response.json(result);
-}
+});

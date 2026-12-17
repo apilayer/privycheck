@@ -1,3 +1,5 @@
+import { loggedFetch } from "./logger";
+
 const BASE = "https://app.zenserp.com/api/v2/search";
 
 export type ZenserpOrganic = {
@@ -69,7 +71,7 @@ async function call<T>(params: Record<string, string>, pick: (json: Record<strin
   try {
     // Zenserp takes the key as a header; keeping it out of the query string
     // means the masked URL above is safe to show in the request inspector.
-    const res = await fetch(url, { headers: { apikey: key }, cache: "no-store" });
+    const res = await loggedFetch("upstream:zenserp-search", url, { headers: { apikey: key }, cache: "no-store" });
     const elapsedMs = Date.now() - started;
     const json = (await res.json()) as Record<string, unknown>;
 

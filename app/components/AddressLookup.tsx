@@ -6,6 +6,7 @@ import type { ITrace } from "@/interfaces/investigation.interface";
 import { ApiBannerCompact } from "./ApiBanner";
 import { EmptyHint, Panel, Row, TraceList } from "./Primitives";
 import { BASE_PATH } from "@/app/lib/basePath";
+import { loggedFetch } from "@/app/lib/logger";
 
 type Result = { query: string; places: PositionstackPlace[]; traces: ITrace[] };
 
@@ -21,7 +22,7 @@ export function AddressLookup() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`${BASE_PATH}/api/geocode?q=${encodeURIComponent(q.trim())}`);
+      const res = await loggedFetch("client:GET /api/geocode", `${BASE_PATH}/api/geocode?q=${encodeURIComponent(q.trim())}`);
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? `Request failed (${res.status})`);
       setResult(json as Result);

@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { assessFraud } from "@/app/lib/fraud";
 import { lookupIp, moduleStatus } from "@/app/lib/ipstackLookup";
+import { withApiLogging } from "@/app/lib/logger";
 import { reverseGeocode } from "@/app/lib/positionstack";
 import type { IIpResult, ITrace } from "@/interfaces/investigation.interface";
 
@@ -13,7 +14,7 @@ const isValidIp = (ip: string) =>
  * Risk picture for an address: ipstack for who and where it is, Positionstack
  * to turn its coordinates into somewhere you can actually place on a map.
  */
-export async function GET(request: NextRequest) {
+export const GET = withApiLogging("GET /api/ip-check", async (request: NextRequest) => {
   const raw = request.nextUrl.searchParams.get("ip")?.trim();
 
   // No address given: fall back to the caller's own, which is the useful default.
@@ -67,4 +68,4 @@ export async function GET(request: NextRequest) {
     traces,
   };
   return Response.json(payload, { headers: { "cache-control": "no-store" } });
-}
+});

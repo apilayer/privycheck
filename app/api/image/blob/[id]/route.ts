@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { BLOB_TTL_MS, getBlob } from "@/app/lib/blobStore";
+import { withApiLogging } from "@/app/lib/logger";
 
 export const dynamic = "force-dynamic";
 
@@ -8,10 +9,10 @@ export const dynamic = "force-dynamic";
  * it. Marked noindex so the temporary URL can't end up in a search index — this
  * is a privacy tool, and the image belongs to whoever uploaded it.
  */
-export async function GET(
+export const GET = withApiLogging("GET /api/image/blob/[id]", async (
   _request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
-) {
+) => {
   const { id } = await params;
   const entry = getBlob(id);
 
@@ -27,4 +28,4 @@ export async function GET(
       "x-robots-tag": "noindex, nofollow, noarchive",
     },
   });
-}
+});
